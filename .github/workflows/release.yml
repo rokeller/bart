@@ -4,6 +4,9 @@ on:
   release:
     types: [published]
 
+permissions:
+  contents: read
+
 jobs:
   publish:
     runs-on: ubuntu-latest
@@ -17,6 +20,9 @@ jobs:
             arch: 'arm'
           - os: windows
             arch: 'arm64'
+
+    permissions:
+      contents: write
 
     steps:
     - uses: actions/checkout@v7
