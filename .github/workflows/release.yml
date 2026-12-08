@@ -13,13 +13,15 @@ jobs:
     strategy:
       matrix:
         backupTarget: ['azure', 'files']
-        os: ['linux','windows']
+        os: ['darwin','linux','windows']
         arch: ['386','amd64','arm','arm64']
         exclude:
-          - os: windows
+          - os: darwin
+            arch: '386'
+          - os: darwin
             arch: 'arm'
           - os: windows
-            arch: 'arm64'
+            arch: 'arm'
 
     permissions:
       contents: write
@@ -46,33 +48,15 @@ jobs:
 
     - name: Build
       run: |
-        case "${{ matrix.os }}" in
-            windows)
-                EXT='.exe' ;;
-            *)
-                EXT='' ;;
-        esac
-        
-        ARCHIVE_BASE_NAME="bart-${{ matrix.backupTarget }}-${{ matrix.os }}-${{ matrix.arch }}"
+        ARCHIVE_NAME="bart-${{ matrix.backupTarget }}-${{ matrix.os }}-${{ matrix.arch }}.tar.gz"
         GOOS=${{ matrix.os }} GOARCH=${{ matrix.arch }} go build \
-            -o _out/bart$EXT \
+            -o "_out/" \
             -tags '${{ matrix.backupTarget }} all' \
             -ldflags '-s -w'
         
-        ls -l _out
-        
-        case "${{ matrix.os }}" in
-            windows)
-                zip -j _out/$ARCHIVE_BASE_NAME.zip _out/bart$EXT
-                echo "ARCHIVE_PATH=_out/$ARCHIVE_BASE_NAME.zip" >> $GITHUB_ENV
-                echo "ARCHIVE_MEDIA_TYPE=application/zip" >> $GITHUB_ENV
-                ;;
-            *)
-                tar -cvzf _out/$ARCHIVE_BASE_NAME.tar.gz -C _out bart$EXT
-                echo "ARCHIVE_PATH=_out/$ARCHIVE_BASE_NAME.tar.gz" >> $GITHUB_ENV
-                echo "ARCHIVE_MEDIA_TYPE=application/gzip" >> $GITHUB_ENV
-                ;;
-        esac
+        tar -cvzf "$ARCHIVE_NAME" -C _out $(ls -A _out)
+        echo "ARCHIVE_PATH=$ARCHIVE_NAME" >> "$GITHUB_ENV"
+        echo "ARCHIVE_MEDIA_TYPE=application/gzip" >> "$GITHUB_ENV"
 
     - name: Upload to release
       uses: JasonEtco/upload-to-release@master
