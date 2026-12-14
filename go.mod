@@ -8,7 +8,7 @@ require (
 	github.com/Azure/azure-sdk-for-go/sdk/storage/azblob v1.8.4
 	github.com/golang/glog v1.2.5
 	github.com/howeyc/gopass v0.0.0-20210920133722-c8aef6fb66ef
-	golang.org/x/crypto v0.60.0
+	golang.org/x/crypto v0.61.0
 	google.golang.org/protobuf v1.36.12
 )
 
@@ -28,6 +28,6 @@ require (
 	github.com/zeebo/xxh3 v1.2.0 // indirect
 	golang.org/x/exp v0.0.0-20261206190424-7640f1e0f9bf // indirect
 	golang.org/x/sync v0.25.0 // indirect
-	golang.org/x/sys v0.50.0 // indirect
-	golang.org/x/term v0.48.0 // indirect
+	golang.org/x/sys v0.51.0 // indirect
+	golang.org/x/term v0.49.0 // indirect
 )
